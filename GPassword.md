@@ -67,7 +67,7 @@ extension PasswordViewController: EventDelegate {
 ## 原理
 
 1. 继承 CAShapeLayer 实现 `Point.swift` 类，添加到外层 `Box.swift` 上的 `layer` 属性上
-2. 重写监听 touch 的几个方法
+2. 重写监听 touch 的几个方法，通过这几个方法获取到触控点，然后计算当前点在不在已绘制的 9 个之内，如果在点亮对应的点
 
     ```swift
     override open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -86,8 +86,6 @@ extension PasswordViewController: EventDelegate {
         noMoreTouches()
     }
     ```
-
-通过这几个方法获取到触控点，然后计算当前点在不在已绘制的 9 个之内，如果在点亮对应的点
 
 3. 计算角度，在连线的过程中绘制角度是360度都有可能的，除了上下左右就是四个象限内部的点，上下左右好计算，四个象限需要利用`反三角函数 arcsin` 进行计算，角度算出后就可以在内部绘制各种小图形，这里我只实现了`三角形`
 
@@ -130,4 +128,3 @@ extension PasswordViewController: EventDelegate {
 
 
 ## 感谢阅读
-
