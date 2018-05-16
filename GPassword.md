@@ -69,62 +69,62 @@ extension PasswordViewController: EventDelegate {
 1. 继承 CAShapeLayer 实现 `Point.swift` 类，添加到外层 `Box.swift` 上的 `layer` 属性上
 2. 重写监听 touch 的几个方法，通过这几个方法获取到触控点，然后计算当前点在不在已绘制的 9 个之内，如果在点亮对应的点
 
-    ```swift
-    override open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        handleTouches(touches)
-    }
+```swift
+override open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+    handleTouches(touches)
+}
 
-    override open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        handleTouches(touches)
-    }
+override open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+    handleTouches(touches)
+}
 
-    override open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        noMoreTouches()
-    }
+override open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+    noMoreTouches()
+}
 
-    override open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
-        noMoreTouches()
-    }
-    ```
+override open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+    noMoreTouches()
+}
+```
 
 3. 计算角度，在连线的过程中绘制角度是360度都有可能的，除了上下左右就是四个象限内部的点，上下左右好计算，四个象限需要利用`反三角函数 arcsin` 进行计算，角度算出后就可以在内部绘制各种小图形，这里我只实现了`三角形`
 
-   ```swift
-   private func calAngle() {
-        let count = points.count
-        if count > 1 {
-            let after = points[count - 1]
-            let before = points[count - 2]
+```swift
+private func calAngle() {
+    let count = points.count
+    if count > 1 {
+        let after = points[count - 1]
+        let before = points[count - 2]
 
-            let after_x = after.frame.minX
-            let after_y = after.frame.minY
-            let before_x = before.frame.minX
-            let before_y = before.frame.minY
+        let after_x = after.frame.minX
+        let after_y = after.frame.minY
+        let before_x = before.frame.minX
+        let before_y = before.frame.minY
             
-            let absX = fabsf(Float(before_x - after_x))
-            let absY = fabsf(Float(before_y - after_y))
-            let abxZ = sqrtf(pow(absX, 2) + pow(absY, 2))
+        let absX = fabsf(Float(before_x - after_x))
+        let absY = fabsf(Float(before_y - after_y))
+        let abxZ = sqrtf(pow(absX, 2) + pow(absY, 2))
             
-            if before_x == after_x, before_y > after_y {
-                before.angle = 0
-            } else if before_x < after_x, before_y > after_y {
-                before.angle = -CGFloat(asin(absX/abxZ))
-            } else if before_x < after_x, before_y == after_y {
-                before.angle = -CGFloat(Double.pi) / 2
-            } else if before_x < after_x, before_y < after_y {
-                before.angle = -(CGFloat(Double.pi) / 2) - CGFloat(asin(absY/abxZ))
-            } else if before_x == after_x, before_y < after_y {
-                before.angle = -CGFloat(Double.pi)
-            } else if before_x > after_x, before_y < after_y {
-                before.angle = -CGFloat(Double.pi) - CGFloat(asin(absX/abxZ))
-            } else if before_x > after_x, before_y == after_y {
-                before.angle = -CGFloat(Double.pi * 1.5)
-            } else if before_x > after_x, before_y > after_y {
-                before.angle = -CGFloat(Double.pi * 1.5) - CGFloat(asin(absY/abxZ))
-            }
+        if before_x == after_x, before_y > after_y {
+            before.angle = 0
+        } else if before_x < after_x, before_y > after_y {
+            before.angle = -CGFloat(asin(absX/abxZ))
+        } else if before_x < after_x, before_y == after_y {
+            before.angle = -CGFloat(Double.pi) / 2
+        } else if before_x < after_x, before_y < after_y {
+            before.angle = -(CGFloat(Double.pi) / 2) - CGFloat(asin(absY/abxZ))
+        } else if before_x == after_x, before_y < after_y {
+            before.angle = -CGFloat(Double.pi)
+        } else if before_x > after_x, before_y < after_y {
+            before.angle = -CGFloat(Double.pi) - CGFloat(asin(absX/abxZ))
+        } else if before_x > after_x, before_y == after_y {
+            before.angle = -CGFloat(Double.pi * 1.5)
+        } else if before_x > after_x, before_y > after_y {
+            before.angle = -CGFloat(Double.pi * 1.5) - CGFloat(asin(absY/abxZ))
         }
     }
-    ```
+}   
+```   
 
 ## 感谢阅读
 
