@@ -89,7 +89,7 @@ extension PasswordViewController: EventDelegate {
 
 3. 计算角度，在连线的过程中绘制角度是360度都有可能的，除了上下左右就是四个象限内部的点，上下左右好计算，四个象限需要利用`反三角函数 arcsin` 进行计算，角度算出后就可以在内部绘制各种小图形，这里我只实现了`三角形`
 
-```swift
+   ```swift
    private func calAngle() {
         let count = points.count
         if count > 1 {
@@ -125,6 +125,5 @@ extension PasswordViewController: EventDelegate {
         }
     }
     ```
-
 
 ## 感谢阅读
