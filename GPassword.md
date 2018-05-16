@@ -127,3 +127,5 @@ extension PasswordViewController: EventDelegate {
     ```
 
 ## 感谢阅读
+
+感谢大家阅读，如果有问题欢迎大家提 issue
