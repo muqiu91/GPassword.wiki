@@ -6,7 +6,7 @@ GPassword 是一个简单、高效、易用的手势密码库，基于 CAShapeLa
 * 使用 CAShapeLayer 和 UIBezeierPath，拥有更好的性能
 * 支持定义 `3*3`、`4*4`...的矩阵
 * 支持多种正常和选中的样式
-* 使用 KeyChain 来存储相关信息
+* 使用 KeyChain 和 UserDefaults 来存储相关信息
 
 ## 要求
 
